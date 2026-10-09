@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>URBAN//INTELLIGENCE — See the city differently</title>
+  <meta name="description" content="URBAN//INTELLIGENCE is a smart city exploration platform that combines places, culture, safety, affordability, traffic, weather, and community signals into one clear experience." />
+  
+  <!-- Modern Clean Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ====================================================================
+         TOP HEADER: LOGO, TAGLINE & PRIMARY NAVIGATION
+         ==================================================================== -->
+    <header class="header-bar" role="banner">
+      <div class="brand-section">
+        <div class="brand-logo-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+            <polyline points="2 17 12 22 22 17" />
+            <polyline points="2 12 12 17 22 12" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">URBAN<span class="slash">//</span>INTELLIGENCE</h1>
+          <span class="brand-tagline">See the city differently.</span>
+        </div>
+      </div>
+
+      <!-- Small Navigation: Explore, City Scan, Safety, Compare -->
+      <nav class="nav-segmented" role="navigation" aria-label="Main Navigation">
+        <button id="nav-explore" class="nav-tab-btn is-active" data-nav="explore">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
+          Explore
+        </button>
+        <button id="nav-scan" class="nav-tab-btn" data-nav="scan">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          City Scan
+          <span class="tab-badge">AI</span>
+        </button>
+        <button id="nav-safety" class="nav-tab-btn" data-nav="safety">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          Safety
+        </button>
+        <button id="nav-compare" class="nav-tab-btn" data-nav="compare">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          Compare
+        </button>
+      </nav>
+
+      <!-- Right Header Actions -->
+      <div class="header-actions">
+        <div class="status-badge-live" title="Real-time telemetry stream">
+          <span class="status-pulse-dot"></span>
+          <span>PUNE // ACTIVE</span>
+        </div>
+        <button id="btn-toggle-3d" class="btn-secondary" title="Toggle 2D / 3D Perspective Mode">
+          <span id="perspective-label">3D VIEW</span>
+        </button>
+        <button id="btn-open-report" class="btn-report">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          <span>Report Concern</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         DEMO PRESENTATION SHORTCUT PILL (JUDGE JOURNEY)
+         Allows instantaneous step-by-step traversal during presentations
+         ==================================================================== -->
+    <div class="demo-presentation-pill" aria-label="Demo Presentation Controller">
+      <span class="demo-guide-label">Demo Flow:</span>
+      <button class="demo-step-chip is-active" data-demo-step="1">1. Pune Map</button>
+      <button class="demo-step-chip" data-demo-step="2">2. City Scan</button>
+      <button class="demo-step-chip" data-demo-step="3">3. Location Intel</button>
+      <button class="demo-step-chip" data-demo-step="4">4. Safety Layer</button>
+      <button class="demo-step-chip" data-demo-step="5">5. Compare</button>
+    </div>
+
+    <!-- ====================================================================
+         HERO MAP
+         ==================================================================== -->
+    <main id="map-container" role="main">
+      <div id="map"></div>
+
+      <!-- Floating Map Helper Controls -->
+      <div class="map-floating-controls">
+        <button id="ctrl-recenter" class="map-ctrl-btn" title="Recenter to Pune Landmark Core">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+        </button>
+        <button id="ctrl-zoom-in" class="map-ctrl-btn" title="Zoom In">+</button>
+        <button id="ctrl-zoom-out" class="map-ctrl-btn" title="Zoom Out">−</button>
+      </div>
+    </main>
+
+    <!-- ====================================================================
+         LEFT PANEL: CITY SCAN (HERO FEATURE)
+         ==================================================================== -->
+    <aside id="panel-city-scan" class="side-panel-left is-hidden" aria-label="City Scan Intelligence">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <span class="panel-eyebrow">Signature Engine</span>
+          <h2 class="panel-main-title">CITY SCAN</h2>
+        </div>
+        <button id="close-city-scan" class="panel-close-btn" aria-label="Close City Scan">✕</button>
+      </div>
+
+      <div class="panel-scrollable">
+        <!-- Input Section -->
+        <div class="scan-input-card">
+          <label class="scan-prompt-label" for="scan-prompt-input">Tell us what you want from the city.</label>
+          <textarea id="scan-prompt-input" class="scan-textarea" placeholder="e.g. I have 4 hours in Pune. I want historical places and local food under ₹1500, prioritizing safer routes.">I have 4 hours in Pune. I want historical places and local food under ₹1500, prioritizing safer routes.</textarea>
+          
+          <div class="quick-prompt-chips">
+            <button class="prompt-chip" id="chip-hackathon-preset">⚡ Hackathon Demo Prompt</button>
+            <button class="prompt-chip" id="chip-food-culture">🍲 Food & Culture Walk</button>
+            <button class="prompt-chip" id="chip-evening-safe">🛡️ Night Safe Cafes</button>
+          </div>
+        </div>
+
+        <button id="btn-plan-city" class="btn-primary-action">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          <span>PLAN MY CITY</span>
+        </button>
+
+        <!-- Scanning / Analyzing State Animation -->
+        <div id="scan-analyzing" class="scan-analyzing-state">
+          <div class="scan-radar"></div>
+          <span id="scan-step-label" class="scan-step-text">Synthesizing spatial constraints...</span>
+        </div>
+
+        <!-- Generated 4-Hour City Plan Results -->
+        <div id="scan-results" class="plan-results-container" style="display: none;">
+          <div class="panel-title-group">
+            <span class="panel-eyebrow">Intelligence Output</span>
+            <h3 class="panel-main-title" style="font-size: 15px;">YOUR 4-HOUR CITY PLAN</h3>
+          </div>
+
+          <!-- Total Metrics Row -->
+          <div class="plan-summary-metrics">
+            <div class="summary-metric-item">
+              <span class="metric-label">Estimated Time</span>
+              <span class="metric-val">3h 40m</span>
+            </div>
+            <div class="summary-metric-item">
+              <span class="metric-label">Approx. Cost</span>
+              <span class="metric-val">~₹580</span>
+            </div>
+            <div class="summary-metric-item">
+              <span class="metric-label">Route Safety</span>
+              <span class="metric-val safe-corridor">94 / 100</span>
+            </div>
+          </div>
+
+          <!-- Stops Timeline List -->
+          <div class="itinerary-stops-list">
+            <!-- Stop 01: Shaniwar Wada -->
+            <div class="itinerary-stop-card" data-stop-id="shaniwar-wada">
+              <div class="stop-step-num">01</div>
+              <div class="stop-body">
+                <div class="stop-top-row">
+                  <span class="stop-name">Shaniwar Wada</span>
+                  <div class="stop-meta-pills">
+                    <span class="stop-cat-tag">Heritage</span>
+                    <span>45 min</span>
+                    <span>₹30</span>
+                  </div>
+                </div>
+                <p class="stop-reason">Epicenter of 18th-century Maratha history; 98 cultural index with safe ticketed access.</p>
+              </div>
+            </div>
+
+            <!-- Stop 02: Local Food Stop -->
+            <div class="itinerary-stop-card" data-stop-id="local-food-stop">
+              <div class="stop-step-num">02</div>
+              <div class="stop-body">
+                <div class="stop-top-row">
+                  <span class="stop-name">Local Food Stop</span>
+                  <div class="stop-meta-pills">
+                    <span class="stop-cat-tag" style="color: #F59E0B;">Food</span>
+                    <span>45 min</span>
+                    <span>₹250</span>
+                  </div>
+                </div>
+                <p class="stop-reason">Authentic Puneri misal & wada pav in a bustling market corridor with active shopkeeper presence.</p>
+              </div>
+            </div>
+
+            <!-- Stop 03: Dagdusheth -->
+            <div class="itinerary-stop-card" data-stop-id="dagdusheth">
+              <div class="stop-step-num">03</div>
+              <div class="stop-body">
+                <div class="stop-top-row">
+                  <span class="stop-name">Dagdusheth Ganpati</span>
+                  <div class="stop-meta-pills">
+                    <span class="stop-cat-tag" style="color: #10B981;">Culture</span>
+                    <span>30 min</span>
+                    <span>Free</span>
+                  </div>
+                </div>
+                <p class="stop-reason">Premier spiritual landmark with dedicated pedestrian security corridor and 24/7 CCTV coverage.</p>
+              </div>
+            </div>
+
+            <!-- Stop 04: FC Road -->
+            <div class="itinerary-stop-card" data-stop-id="fc-road">
+              <div class="stop-step-num">04</div>
+              <div class="stop-body">
+                <div class="stop-top-row">
+                  <span class="stop-name">FC Road</span>
+                  <div class="stop-meta-pills">
+                    <span class="stop-cat-tag" style="color: #A78BFA;">Local Exp</span>
+                    <span>60 min</span>
+                    <span>₹300</span>
+                  </div>
+                </div>
+                <p class="stop-reason">Historic youth boulevard with Cafe Goodluck chai, indie book stalls, and illuminated street shopping.</p>
+              </div>
+            </div>
+
+            <!-- Stop 05: Saras Baug -->
+            <div class="itinerary-stop-card" data-stop-id="saras-baug">
+              <div class="stop-step-num">05</div>
+              <div class="stop-body">
+                <div class="stop-top-row">
+                  <span class="stop-name">Saras Baug & Lake</span>
+                  <div class="stop-meta-pills">
+                    <span class="stop-cat-tag" style="color: #10B981;">Park</span>
+                    <span>35 min</span>
+                    <span>Free</span>
+                  </div>
+                </div>
+                <p class="stop-reason">Historic lakeside gardens with 18th-century island shrine; tranquil sunset promenade.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Route Safety Corridor Indicator -->
+          <div class="plan-footer-box">
+            <span class="icon">🛡️</span>
+            <div class="text-col">
+              <strong>Corridor Risk: Minimal (94/100)</strong>
+              <span>Route bypasses unlit transit sidings via arterial CCTV streets.</span>
+            </div>
+          </div>
+
+          <div class="prototype-demo-tag">PROTOTYPE / DEMO DATA • PUNE SCAN v1.0</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         LEFT PANEL: SAFETY INTELLIGENCE (SAFETY MODE)
+         ==================================================================== -->
+    <aside id="panel-safety" class="side-panel-safety is-hidden" aria-label="Safety Intelligence">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <span class="panel-eyebrow">Risk Architecture</span>
+          <h2 class="panel-main-title">SAFETY INTELLIGENCE</h2>
+        </div>
+        <button id="close-safety-panel" class="panel-close-btn" aria-label="Close Safety Panel">✕</button>
+      </div>
+
+      <div class="panel-scrollable">
+        <!-- Safety Risk Legend -->
+        <div class="safety-legend-box">
+          <span class="metric-label" style="margin-bottom: 2px;">Citywide Risk Tiers</span>
+          <div class="legend-item">
+            <div class="legend-left">
+              <span class="legend-dot" style="background: #10B981; box-shadow: 0 0 6px #10B981;"></span>
+              <span>Lower Reported Risk</span>
+            </div>
+            <span class="legend-range">Score 85–100</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-left">
+              <span class="legend-dot" style="background: #F59E0B; box-shadow: 0 0 6px #F59E0B;"></span>
+              <span>Caution / Congestion</span>
+            </div>
+            <span class="legend-range">Score 65–84</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-left">
+              <span class="legend-dot" style="background: #EF4444; box-shadow: 0 0 6px #EF4444;"></span>
+              <span>Monitored Incident Risk</span>
+            </div>
+            <span class="legend-range">Score &lt;65</span>
+          </div>
+        </div>
+
+        <!-- Safer Route Recommendation Card -->
+        <div class="safer-route-card">
+          <div class="safer-route-title-row">
+            <span class="safer-route-badge">RECOMMENDED ROUTE</span>
+            <span style="font-size: 11px; font-family: var(--font-mono); color: #34D399;">Safety 92/100</span>
+          </div>
+          
+          <div class="safer-route-stats">
+            22 min <span>• 3.2 km</span>
+          </div>
+
+          <p class="safer-route-quote">
+            "Alternative route selected based on prototype safety signals. Prioritizes illuminated commercial corridors and pedestrian footpaths over unlit cut-throughs."
+          </p>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(16, 185, 129, 0.2); padding-top: 8px; font-size: 11px;">
+            <span style="color: var(--text-secondary);">Vs Direct Route:</span>
+            <span style="font-family: var(--font-mono); color: var(--text-primary);">+4 min (+42% Safety Yield)</span>
+          </div>
+        </div>
+
+        <!-- Demo Disclaimer -->
+        <div class="safety-disclaimer-card">
+          <strong>⚠️ DEMO INTELLIGENCE / PROTOTYPE DATA</strong>
+          <p style="margin-top: 4px;">Signals are simulated for hackathon demonstration. Do not use for emergency navigation or personal safety decisions.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         RIGHT PANEL: LOCATION INTELLIGENCE (SINGLE COMPACT PANEL)
+         Only opens when a location marker or itinerary stop is selected
+         ==================================================================== -->
+    <aside id="panel-location-intel" class="side-panel-right is-hidden" aria-label="Location Intelligence">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <span id="loc-cat-badge" class="panel-eyebrow">Heritage</span>
+          <h2 id="loc-title" class="panel-main-title">Shaniwar Wada</h2>
+        </div>
+        <button id="close-location-intel" class="panel-close-btn" aria-label="Close Location Details">✕</button>
+      </div>
+
+      <div class="panel-scrollable">
+        <!-- Urban Intelligence Score -->
+        <div class="intelligence-score-card">
+          <div class="score-text-group">
+            <span class="score-title-label">Urban Intelligence Score</span>
+            <div class="score-big-number">
+              <span id="score-val-big">91</span><span> / 100</span>
+            </div>
+          </div>
+          <div class="score-radial-wrap">
+            <svg class="score-radial-svg" viewBox="0 0 60 60">
+              <circle class="score-radial-bg" cx="30" cy="30" r="25" />
+              <circle id="score-circle-bar" class="score-radial-progress" cx="30" cy="30" r="25" />
+            </svg>
+            <span id="score-radial-text" class="score-radial-val">91</span>
+          </div>
+        </div>
+
+        <!-- Sub-Scores Breakdown -->
+        <div class="sub-scores-grid">
+          <!-- Safety -->
+          <div class="sub-score-row">
+            <div class="sub-score-meta">
+              <span class="sub-score-name">Safety</span>
+              <span id="val-safety" class="sub-score-num">89</span>
+            </div>
+            <div class="score-bar-track">
+              <div id="bar-safety" class="score-bar-fill safe" style="width: 89%;"></div>
+            </div>
+          </div>
+
+          <!-- Affordability -->
+          <div class="sub-score-row">
+            <div class="sub-score-meta">
+              <span class="sub-score-name">Affordability</span>
+              <span id="val-afford" class="sub-score-num">94</span>
+            </div>
+            <div class="score-bar-track">
+              <div id="bar-afford" class="score-bar-fill afford" style="width: 94%;"></div>
+            </div>
+          </div>
+
+          <!-- Accessibility -->
+          <div class="sub-score-row">
+            <div class="sub-score-meta">
+              <span class="sub-score-name">Accessibility</span>
+              <span id="val-access" class="sub-score-num">91</span>
+            </div>
+            <div class="score-bar-track">
+              <div id="bar-access" class="score-bar-fill access" style="width: 91%;"></div>
+            </div>
+          </div>
+
+          <!-- Culture -->
+          <div class="sub-score-row">
+            <div class="sub-score-meta">
+              <span class="sub-score-name">Culture</span>
+              <span id="val-culture" class="sub-score-num">98</span>
+            </div>
+            <div class="score-bar-track">
+              <div id="bar-culture" class="score-bar-fill culture" style="width: 98%;"></div>
+            </div>
+          </div>
+
+          <!-- Experience -->
+          <div class="sub-score-row">
+            <div class="sub-score-meta">
+              <span class="sub-score-name">Experience</span>
+              <span id="val-exp" class="sub-score-num">93</span>
+            </div>
+            <div class="score-bar-track">
+              <div id="bar-exp" class="score-bar-fill exp" style="width: 93%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Why This Place -->
+        <div class="why-place-card">
+          <span class="why-place-title">Why This Place?</span>
+          <p id="loc-why-text" class="why-place-text">
+            Strong cultural value, affordable entry and high accessibility make this a strong match for your current trip.
+          </p>
+        </div>
+
+        <!-- Quick Facts Grid -->
+        <div class="quick-facts-row">
+          <div class="quick-fact-tile">
+            <span class="fact-label">Visit</span>
+            <span id="fact-visit-time" class="fact-value">45 min</span>
+          </div>
+          <div class="quick-fact-tile">
+            <span class="fact-label">Est. Cost</span>
+            <span id="fact-cost" class="fact-value">₹30</span>
+          </div>
+          <div class="quick-fact-tile">
+            <span class="fact-label">Confidence</span>
+            <span id="fact-confidence" class="fact-value confidence-high">High</span>
+          </div>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="prototype-demo-tag">PROTOTYPE / DEMO DATA</div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         BOTTOM BAR: CONTEXTUAL CITY PULSE
+         ==================================================================== -->
+    <footer class="footer-bar-pulse" role="contentinfo">
+      <div class="pulse-items-group">
+        <div class="pulse-brand-tag">
+          <span class="status-pulse-dot"></span>
+          <span>CITY PULSE</span>
+        </div>
+        <div class="pulse-item">
+          <span>🌡️ <strong>28°C</strong> Clear</span>
+        </div>
+        <div class="pulse-item">
+          <span>🚗 Traffic: <strong>Moderate</strong></span>
+        </div>
+        <div class="pulse-item">
+          <span>🍃 Air / Environment: <strong>Good</strong> <span class="metric-tag">(AQI 62)</span></span>
+        </div>
+        <div class="pulse-item">
+          <span>📢 Community Reports: <strong id="pulse-reports-count">12</strong></span>
+        </div>
+      </div>
+
+      <div class="footer-demo-disclaimer">
+        PUNE DEMO INTELLIGENCE • HACKATHON EDITION
+      </div>
+    </footer>
+
+    <!-- ====================================================================
+         COMPARE MODAL: BEST VS WORST
+         ==================================================================== -->
+    <div id="modal-compare" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="compare-heading">
+      <div class="compare-card-modal">
+        <div class="compare-header">
+          <div class="panel-title-group">
+            <span class="panel-eyebrow">Spatial Differential</span>
+            <h2 id="compare-heading" class="panel-main-title">BEST VS WORST AREA BENCHMARK</h2>
+          </div>
+          <button id="close-compare-modal" class="panel-close-btn" aria-label="Close Comparison">✕</button>
+        </div>
+
+        <div class="compare-body">
+          <div class="compare-cols-container">
+            <!-- Location A: Koregaon Park -->
+            <div class="compare-col is-best">
+              <div class="compare-col-head">
+                <span class="compare-col-title">LOCATION A</span>
+                <span class="compare-badge best">Top Benchmark</span>
+              </div>
+              <div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">
+                Koregaon Park (Lane 7 & North Main)
+              </div>
+              <div class="compare-score-box">
+                <span class="compare-score-val high">91</span>
+                <span style="font-size: 13px; color: var(--text-muted);">/ 100 Urban Score</span>
+              </div>
+            </div>
+
+            <!-- Location B: Outer Swargate -->
+            <div class="compare-col is-worst">
+              <div class="compare-col-head">
+                <span class="compare-col-title">LOCATION B</span>
+                <span class="compare-badge worst">Lower Benchmark</span>
+              </div>
+              <div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">
+                Outer Swargate Freight & Bus Depot
+              </div>
+              <div class="compare-score-box">
+                <span class="compare-score-val low">58</span>
+                <span style="font-size: 13px; color: var(--text-muted);">/ 100 Urban Score</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comparison Metrics Table -->
+          <div class="compare-metrics-table">
+            <!-- Safety -->
+            <div class="compare-metric-row">
+              <span class="compare-metric-label">Safety</span>
+              <div class="compare-metric-track">
+                <div class="bar-box"><div class="bar-fill" style="width: 92%; background: #10B981;"></div></div>
+                <span class="val-num" style="color: #10B981;">92</span>
+              </div>
+              <div class="compare-metric-track">
+                <div class="bar-box"><div class="bar-fill" style="width: 52%; background: #EF4444;"></div></div>
+                <span class="val-num" style="color: #EF4444;">52</span>
+              </div>
+            </div>
+
+            <!-- Affordability -->
+            <div class="compare-metric-row">
+              <span class="compare-metric-label">Afford</span>
+              <div class="compare-metric-track">
+                <div class="bar-box"><div class="bar-fill" style="width: 74%; background: #00E5FF;"></div></div>
+                <span class="val-num">74</span>
+              </div>
+              <div class="compare-metric-track">
+                <div class="bar-box"><div class="bar-fill" style="width: 88%; background: #00E5FF;"></div></div>
+                <span class="val-num">88</span>
+              </div>
+            </div>
+
+            <!-- Accessibility -->
+            <div class="compare-metric-row">
+              <span class="compare-metric-label">Access</span>
+              <div class="compare-metric-track">
+                <div class="bar-box"><div class="bar-fill" style="width: 88%; background: #A78BFA;"></div></div>
+                <span class="val-num">88</span>
+              </div>
+              <div class="compare-metric-track">
+                <div class="bar-box"><div class="bar-fill" style="width: 62%; background: #A78BFA;"></div></div>
+                <span class="val-num">62</span>
+              </div>
+            </div>
+
+            <!-- Culture -->
+            <div class="compare-metric-row">
+              <span class="compare-metric-label">Culture</span>
+              <div class="compare-metric-track">
+                <div class="bar-box"><div class="bar-fill" style="width: 96%; background: #F59E0B;"></div></div>
+                <span class="val-num">96</span>
+              </div>
+              <div class="compare-metric-track">
+                <div class="bar-box"><div class="bar-fill" style="width: 40%; background: #F59E0B;"></div></div>
+                <span class="val-num">40</span>
+              </div>
+            </div>
+
+            <!-- Cleanliness -->
+            <div class="compare-metric-row">
+              <span class="compare-metric-label">Cleanliness</span>
+              <div class="compare-metric-track">
+                <div class="bar-box"><div class="bar-fill" style="width: 89%; background: #34D399;"></div></div>
+                <span class="val-num">89</span>
+              </div>
+              <div class="compare-metric-track">
+                <div class="bar-box"><div class="bar-fill" style="width: 48%; background: #EF4444;"></div></div>
+                <span class="val-num">48</span>
+              </div>
+            </div>
+
+            <!-- Rating -->
+            <div class="compare-metric-row">
+              <span class="compare-metric-label">Rating</span>
+              <div class="compare-metric-track">
+                <div class="bar-box"><div class="bar-fill" style="width: 94%; background: #EC4899;"></div></div>
+                <span class="val-num">4.7★</span>
+              </div>
+              <div class="compare-metric-track">
+                <div class="bar-box"><div class="bar-fill" style="width: 64%; background: #EC4899;"></div></div>
+                <span class="val-num">3.2★</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Intelligence Takeaway -->
+          <div class="compare-takeaway-card">
+            <strong>Key Spatial Takeaway:</strong>
+            <p style="margin-top: 4px;">
+              Location A delivers 2.4x higher cultural and pedestrian safety yield despite slightly premium dining pricing. Location B represents utilitarian intercity bus connectivity but carries high evening congestion and lighting gaps.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         REPORT CONCERN MODAL
+         ==================================================================== -->
+    <div id="modal-report" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="report-heading">
+      <div class="report-modal-card">
+        <div class="compare-header">
+          <div class="panel-title-group">
+            <span class="panel-eyebrow">Community Signal</span>
+            <h2 id="report-heading" class="panel-main-title">REPORT CONCERN</h2>
+          </div>
+          <button id="close-report-modal" class="panel-close-btn" aria-label="Close Report Modal">✕</button>
+        </div>
+
+        <div class="compare-body">
+          <div class="concern-category-grid">
+            <button class="concern-cat-btn is-selected" data-cat="Unsafe Area">🛡️ Unsafe Area</button>
+            <button class="concern-cat-btn" data-cat="Road Hazard">⚠️ Road Hazard</button>
+            <button class="concern-cat-btn" data-cat="Traffic">🚗 Traffic</button>
+            <button class="concern-cat-btn" data-cat="Weather">🌧️ Weather</button>
+            <button class="concern-cat-btn" data-cat="Cleanliness">🧹 Cleanliness</button>
+            <button class="concern-cat-btn" data-cat="Other">📌 Other</button>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label style="font-size: 11px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase;">
+              Describe the issue
+            </label>
+            <textarea id="report-desc-input" class="concern-input-area" placeholder="e.g. Street illumination out along transit bypass; pedestrian crossing obstructed."></textarea>
+          </div>
+
+          <button id="btn-submit-report" class="btn-primary-action">
+            <span>SUBMIT REPORT</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         TOAST NOTICE
+         ==================================================================== -->
+    <div id="toast-notice" class="toast-notice" role="status" aria-live="polite">
+      <span>✓</span>
+      <span id="toast-msg">Report added to City Intelligence.</span>
+    </div>
+
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
