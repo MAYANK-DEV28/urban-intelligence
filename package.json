@@ -1,5 +1,5 @@
 {
-  "name": "promptwar",
+  "name": "urban-intelligence",
   "type": "module",
   "version": "1.0.0",
   "main": "index.js",
@@ -11,7 +11,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "Interactive 3D city-exploration prototype for Pune (Vite + MapLibre GL)",
   "devDependencies": {
     "vite": "^6.4.4"
   },
